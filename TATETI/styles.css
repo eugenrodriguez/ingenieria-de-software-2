@@ -1,0 +1,202 @@
+/* Estilos minimalistas estilo Apple con tonos cálidos para el juego Ta-Te-Ti */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    background: #fefaf6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    color: #5d4e37;
+}
+
+h1 {
+    color: #5d4e37;
+    font-size: 3.5rem;
+    font-weight: 600;
+    margin-bottom: 40px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 110px);
+    grid-gap: 16px;
+    justify-content: center;
+    margin: 40px auto;
+    background: rgba(255, 250, 240, 0.8);
+    padding: 32px;
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 248, 220, 0.3);
+    box-shadow: 
+        0 8px 32px rgba(93, 78, 55, 0.08),
+        0 2px 8px rgba(93, 78, 55, 0.04);
+}
+
+.celda {
+    width: 110px;
+    height: 110px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: rgba(255, 250, 240, 0.9);
+    border-radius: 20px;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    color: #8b7355;
+    border: 1px solid rgba(139, 115, 85, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.celda:hover {
+    background: rgba(255, 248, 220, 1);
+    transform: scale(1.02);
+    box-shadow: 
+        0 8px 24px rgba(139, 115, 85, 0.12),
+        0 2px 8px rgba(139, 115, 85, 0.08);
+}
+
+.celda:active {
+    transform: scale(0.98);
+    transition: all 0.1s ease;
+}
+
+#status {
+    font-size: 1.375rem;
+    margin: 32px 0;
+    padding: 24px 32px;
+    background: rgba(255, 250, 240, 0.8);
+    border-radius: 20px;
+    font-weight: 500;
+    color: #5d4e37;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid rgba(139, 115, 85, 0.1);
+    backdrop-filter: blur(20px);
+    box-shadow: 
+        0 4px 16px rgba(93, 78, 55, 0.06),
+        0 2px 8px rgba(93, 78, 55, 0.04);
+    line-height: 1.4;
+}
+
+#status.ganador {
+    background: rgba(144, 238, 144, 0.15);
+    color: #5d4e37;
+    font-weight: 600;
+    border: 1px solid rgba(144, 238, 144, 0.25);
+}
+
+#status.empate {
+    background: rgba(255, 215, 0, 0.15);
+    color: #5d4e37;
+    font-weight: 600;
+    border: 1px solid rgba(255, 215, 0, 0.25);
+}
+
+button {
+    margin: 12px;
+    padding: 16px 32px;
+    background: #d4a574;
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+button:hover {
+    background: #c19a6b;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(212, 165, 116, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+    transition: all 0.1s ease;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 32px 16px;
+    }
+    
+    h1 {
+        font-size: 2.75rem;
+        margin-bottom: 32px;
+    }
+    
+    .board {
+        grid-template-columns: repeat(3, 90px);
+        padding: 28px;
+        grid-gap: 14px;
+    }
+    
+    .celda {
+        width: 90px;
+        height: 90px;
+        font-size: 2.5rem;
+    }
+    
+    #status {
+        font-size: 1.25rem;
+        padding: 20px 28px;
+        margin: 28px 0;
+    }
+    
+    button {
+        padding: 14px 28px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 24px 12px;
+    }
+    
+    h1 {
+        font-size: 2.25rem;
+        margin-bottom: 24px;
+    }
+    
+    .board {
+        grid-template-columns: repeat(3, 80px);
+        padding: 24px;
+        grid-gap: 12px;
+    }
+    
+    .celda {
+        width: 80px;
+        height: 80px;
+        font-size: 2.25rem;
+    }
+    
+    #status {
+        font-size: 1.125rem;
+        padding: 18px 24px;
+        margin: 24px 0;
+    }
+    
+    button {
+        padding: 12px 24px;
+        font-size: 0.9375rem;
+    }
+}
